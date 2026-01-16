@@ -1,12 +1,13 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ConfigProvider, Form, Modal } from "antd";
 import dayjs from "dayjs";
 import { AddMemberModal } from "./components/AddMemberModal";
 import { UserTable } from "./components/UserTable";
 import { Header } from "./components/Header";
 import type { Member, MemberFormValues } from "./types";
+import { loadMembers, saveMembers } from "./storage";
 
-const initialMembers: Member[] = [
+const defaultMembers: Member[] = [
   {
     key: "1",
     name: "John Doe",
@@ -29,12 +30,16 @@ const initialMembers: Member[] = [
 
 function App() {
   const [isAddOpen, setIsAddOpen] = useState(false);
-  const [members, setMembers] = useState<Member[]>(initialMembers);
+  const [members, setMembers] = useState<Member[]>(() => loadMembers(defaultMembers));
   const [editingMember, setEditingMember] = useState<Member | null>(null);
   const [form] = Form.useForm<MemberFormValues>();
 
   const values = Form.useWatch([], form);
   const canSubmit = Boolean(values?.name && values?.joinedAt && values?.job);
+
+  useEffect(() => {
+    saveMembers(members);
+  }, [members]);
 
   const openAddModal = () => {
     setEditingMember(null);
