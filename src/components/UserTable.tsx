@@ -101,7 +101,7 @@ const columns: ColumnsType<Member> = [
           items: [
             { key: "edit", label: "수정" },
             { type: "divider" },
-            { key: "delete", label: "삭제" },
+            { key: "delete", label: "삭제", danger: true },
           ],
         }}
       >
