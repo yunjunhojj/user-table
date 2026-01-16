@@ -32,3 +32,44 @@
 .ant-dropdown-menu {
   width: 181px;
 }
+
+.ant-modal-container {
+  padding: 12px 16px !important;
+
+  .ant-modal-title {
+    padding-bottom: 12px;
+  }
+
+  .ant-modal-body {
+    padding-top: 10px;
+  }
+}
+
+.bc-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  .ant-form-item {
+    margin: 0px;
+  }
+}
+
+.bc-form .ant-form-item-label > label.ant-form-item-required::before {
+  content: "";
+  display: none;
+}
+
+.bc-form .ant-form-item-label > label.ant-form-item-required::after {
+  content: "*";
+  color: #ef4444;
+  font-size: 14px;
+  margin-left: 4px;
+  visibility: visible;
+  opacity: 1;
+}
+
+.ant-form-item-label {
+  height: 28px;
+  padding: 0px !important;
+}
