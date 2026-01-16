@@ -1,18 +1,9 @@
 import { useState } from "react";
-import {
-  ConfigProvider,
-  Button,
-  Modal,
-  Form,
-  Input,
-  Select,
-  DatePicker,
-  Checkbox,
-} from "antd";
+import { ConfigProvider, Form } from "antd";
 import type { Dayjs } from "dayjs";
+import { AddMemberModal } from "./components/AddMemberModal";
 import { UserTable } from "./components/UserTable";
 import { Header } from "./components/Header";
-import CloseIcon from "./assets/close.svg";
 
 type FormValues = {
   name?: string;
@@ -56,81 +47,13 @@ function App() {
       <Header onAdd={openAddModal} />
       <UserTable />
 
-      <Modal
-        className="bc-modal"
-        title="회원 추가"
+      <AddMemberModal
         open={isAddOpen}
         onCancel={closeAddModal}
-        footer={
-          <div className="flex gap-2 justify-end">
-            <Button className="bc-btn" onClick={closeAddModal}>
-              취소
-            </Button>
-            <Button type="primary" onClick={handleAdd} disabled={!canSubmit}>
-              추가
-            </Button>
-          </div>
-        }
-        width={520}
-        centered
-        closeIcon={
-          <span className="bc-modal-close">
-            <img src={CloseIcon} />
-          </span>
-        }
-      >
-        <Form form={form} layout="vertical" requiredMark className="bc-form">
-          <Form.Item
-            name="name"
-            label="이름"
-            rules={[
-              { required: true, message: "이름은 필수값입니다." },
-              { max: 20, message: "글자수 20을 초과할 수 없습니다." },
-            ]}
-          >
-            <Input placeholder="" />
-          </Form.Item>
-
-          <Form.Item
-            name="address"
-            label="주소"
-            rules={[{ max: 20, message: "글자수 20을 초과할 수 없습니다." }]}
-          >
-            <Input placeholder="" />
-          </Form.Item>
-
-          <Form.Item name="memo" label="메모" rules={[{ max: 50 }]}>
-            <Input.TextArea placeholder="" />
-          </Form.Item>
-
-          <Form.Item
-            name="joinedAt"
-            label="가입일"
-            rules={[{ required: true, message: "가입일을 선택해 주세요." }]}
-          >
-            <DatePicker placeholder="Select date" />
-          </Form.Item>
-
-          <Form.Item name="job" label="직업">
-            <Select
-              defaultValue="개발자"
-              options={[
-                { value: "개발자", label: "개발자" },
-                { value: "PO", label: "PO" },
-              ]}
-            />
-          </Form.Item>
-
-          <Form.Item
-            name="emailConsent"
-            valuePropName="checked"
-            label="이메일 수신 동의"
-            className="bc-checkbox-item"
-          >
-            <Checkbox />
-          </Form.Item>
-        </Form>
-      </Modal>
+        onAdd={handleAdd}
+        canSubmit={canSubmit}
+        form={form}
+      />
     </ConfigProvider>
   );
 }
