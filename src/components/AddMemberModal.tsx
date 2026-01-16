@@ -85,6 +85,7 @@ export function AddMemberModal({
             options={[
               { value: "개발자", label: "개발자" },
               { value: "PO", label: "PO" },
+              { value: "디자이너", label: "디자이너" },
             ]}
           />
         </Form.Item>

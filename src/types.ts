@@ -6,7 +6,7 @@ export type Member = {
   address: string;
   memo: string;
   joinedAt: string;
-  job: "개발자" | "PO";
+  job: "개발자" | "PO" | "디자이너";
   emailConsent: boolean;
 };
 
