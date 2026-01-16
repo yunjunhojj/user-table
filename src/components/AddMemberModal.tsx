@@ -1,26 +1,29 @@
 import type { FormInstance } from "antd";
 import { Modal, Button, Form, Input, Select, DatePicker, Checkbox } from "antd";
 import CloseIcon from "../assets/close.svg";
+import type { MemberFormValues } from "../types";
 
 type AddMemberModalProps = {
   open: boolean;
   onCancel: () => void;
-  onAdd: () => void;
+  onSubmit: () => void;
   canSubmit: boolean;
-  form: FormInstance;
+  mode: "create" | "edit";
+  form: FormInstance<MemberFormValues>;
 };
 
 export function AddMemberModal({
   open,
   onCancel,
-  onAdd,
+  onSubmit,
   canSubmit,
+  mode,
   form,
 }: AddMemberModalProps) {
   return (
     <Modal
       className="bc-modal"
-      title="회원 추가"
+      title={mode === "edit" ? "회원 수정" : "회원 추가"}
       open={open}
       onCancel={onCancel}
       footer={
@@ -28,8 +31,8 @@ export function AddMemberModal({
           <Button className="bc-btn" onClick={onCancel}>
             취소
           </Button>
-          <Button type="primary" onClick={onAdd} disabled={!canSubmit}>
-            추가
+          <Button type="primary" onClick={onSubmit} disabled={!canSubmit}>
+            {mode === "edit" ? "수정" : "추가"}
           </Button>
         </div>
       }
@@ -73,9 +76,12 @@ export function AddMemberModal({
           <DatePicker placeholder="Select date" />
         </Form.Item>
 
-        <Form.Item name="job" label="직업">
+        <Form.Item
+          name="job"
+          label="직업"
+          rules={[{ required: true, message: "직업을 선택해 주세요." }]}
+        >
           <Select
-            defaultValue="개발자"
             options={[
               { value: "개발자", label: "개발자" },
               { value: "PO", label: "PO" },
