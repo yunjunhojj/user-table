@@ -30,7 +30,9 @@ const defaultMembers: Member[] = [
 
 function App() {
   const [isAddOpen, setIsAddOpen] = useState(false);
-  const [members, setMembers] = useState<Member[]>(() => loadMembers(defaultMembers));
+  const [members, setMembers] = useState<Member[]>(() =>
+    loadMembers(defaultMembers)
+  );
   const [editingMember, setEditingMember] = useState<Member | null>(null);
   const [form] = Form.useForm<MemberFormValues>();
 
@@ -68,7 +70,7 @@ function App() {
   const handleSubmit = async () => {
     try {
       const values = await form.validateFields();
-      if (!values.name || !values.joinedAt || !values.job) {
+      if (!values.name || !values.joinedAt) {
         throw new Error("필수 값이 빠졌습니다.");
       }
       const nextMember: Member = {
@@ -77,7 +79,7 @@ function App() {
         address: values.address ?? "",
         memo: values.memo ?? "",
         joinedAt: values.joinedAt.format("YYYY-MM-DD"),
-        job: values.job,
+        job: values.job ?? "",
         emailConsent: Boolean(values.emailConsent),
       };
 
